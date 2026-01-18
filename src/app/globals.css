@@ -1,26 +1,327 @@
 @import "tailwindcss";
 
+/* ========================================
+   CSS VARIABLES - Design Tokens
+   ======================================== */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Background Colors */
+  --background-primary: #fafbfc;
+  --surface: #ffffff;
+
+  /* Text Colors */
+  --text-primary: #000000;
+  --text-secondary: #6b7280;
+  --text-muted: #9ca3af;
+
+  /* Accent Colors */
+  --accent-yellow: #ffd700;
+  --accent-yellow-light: #ffc700;
+
+  /* Border Colors */
+  --border: #e5e7eb;
+  --border-dark: #000000;
+
+  /* Status Colors */
+  --status-success: #10b981;
+  --status-primary: #3b82f6;
+  --status-creative: #8b5cf6;
+
+  /* Shadows */
+  --shadow-sketch: 4px 4px 0px 0px #000000;
+  --shadow-sketch-sm: 2px 2px 0px 0px #000000;
+  --shadow-sketch-lg: 8px 8px 0px 0px #000000;
+  --shadow-soft: 4px 4px 0px 0px rgba(0, 0, 0, 0.1);
 }
 
+/* ========================================
+   TAILWIND THEME
+   ======================================== */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-background-primary: var(--background-primary);
+  --color-surface: var(--surface);
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-muted: var(--text-muted);
+  --color-accent-yellow: var(--accent-yellow);
+  --color-border: var(--border);
+  --color-border-dark: var(--border-dark);
+  --color-status-success: var(--status-success);
+  --color-status-primary: var(--status-primary);
+  --color-status-creative: var(--status-creative);
+
+  /* Fonts */
+  --font-display: "Inter", sans-serif;
+  --font-heading: "Lilita One", cursive;
+  --font-marker: "Permanent Marker", cursive;
+  --font-body: "DM Sans", sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* ========================================
+   BASE STYLES
+   ======================================== */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--background-primary);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ========================================
+   TYPOGRAPHY
+   ======================================== */
+h1 {
+  font-family: "Lilita One", cursive;
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+h2 {
+  font-family: "Lilita One", cursive;
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+h3,
+h4,
+h5,
+h6 {
+  font-family: "DM Sans", sans-serif;
+  font-weight: 700;
+}
+
+p {
+  font-family: "DM Sans", sans-serif;
+  line-height: 1.6;
+}
+
+/* ========================================
+   SELECTION
+   ======================================== */
+::selection {
+  background: var(--accent-yellow);
+  color: var(--text-primary);
+}
+
+/* ========================================
+   SCROLLBAR STYLES
+   ======================================== */
+::-webkit-scrollbar {
+  width: 12px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--surface);
+  border-left: 2px solid var(--text-primary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--text-primary);
+  border: 2px solid var(--surface);
+  border-radius: 20px;
+}
+
+/* ========================================
+   HAND-DRAWN EFFECTS
+   ======================================== */
+.hand-drawn-border {
+  border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
+}
+
+.hand-drawn-border-sm {
+  border-radius: 25px 5px 22px 5px / 5px 22px 5px 25px;
+}
+
+.hand-drawn-border-md {
+  border-radius: 85px 8px 75px 8px / 8px 75px 8px 85px;
+}
+
+/* ========================================
+   HIGHLIGHT EFFECTS
+   ======================================== */
+.highlight-yellow {
+  background: linear-gradient(
+    100deg,
+    rgba(255, 215, 0, 0) 0%,
+    rgba(255, 215, 0, 0.8) 5%,
+    rgba(255, 215, 0, 0.9) 95%,
+    rgba(255, 215, 0, 0) 100%
+  );
+  display: inline-block;
+  transform: skew(-2deg) rotate(-1deg);
+  padding: 0 0.2em;
+  margin: 0 -0.1em;
+  border-radius: 0.3em 0.5em 0.5em 0.2em;
+}
+
+.highlight-box {
+  background: linear-gradient(
+    120deg,
+    var(--accent-yellow) 0%,
+    var(--accent-yellow-light) 100%
+  );
+  padding: 0 12px;
+  display: inline-block;
+}
+
+/* ========================================
+   SHADOW UTILITIES
+   ======================================== */
+.shadow-sketch {
+  box-shadow: var(--shadow-sketch);
+}
+
+.shadow-sketch-sm {
+  box-shadow: var(--shadow-sketch-sm);
+}
+
+.shadow-sketch-lg {
+  box-shadow: var(--shadow-sketch-lg);
+}
+
+.shadow-soft {
+  box-shadow: var(--shadow-soft);
+}
+
+/* ========================================
+   PROGRESS BAR STRIPES
+   ======================================== */
+.progress-stripes {
+  background-image: repeating-linear-gradient(
+    45deg,
+    transparent,
+    transparent 2px,
+    rgba(0, 0, 0, 0.15) 2px,
+    rgba(0, 0, 0, 0.15) 4px
+  );
+}
+
+/* ========================================
+   BACKGROUND NOISE TEXTURE
+   ======================================== */
+.bg-noise {
+  background-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSc0JyBoZWlnaHQ9JzQnPgo8cmVjdCB3aWR0aD0nNCcgaGVpZ2h0PSc0JyBmaWxsPScjZmZmJy8+CjxyZWN0IHdpZHRoPScxJyBoZWlnaHQ9JzEnIGZpbGw9JyNjY2MnLz4KPC9zdmc+");
+}
+
+/* ========================================
+   BUTTON TRANSITIONS
+   ======================================== */
+.btn-hover-lift {
+  transition: all 150ms ease;
+}
+
+.btn-hover-lift:hover {
+  transform: translateY(-2px);
+}
+
+.btn-hover-press:active {
+  transform: scale(0.98);
+}
+
+/* ========================================
+   CARD HOVER EFFECTS
+   ======================================== */
+.card-interactive {
+  transition: all 200ms ease;
+}
+
+.card-interactive:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-sketch);
+}
+
+/* ========================================
+   MOBILE OPTIMIZATIONS
+   ======================================== */
+@media (max-width: 640px) {
+  h1 {
+    font-size: 2.5rem;
+    line-height: 1.15;
+  }
+
+  h2 {
+    font-size: 1.75rem;
+  }
+
+  /* Larger touch targets on mobile */
+  button,
+  [role="button"],
+  input[type="checkbox"],
+  input[type="radio"] {
+    min-height: 44px;
+    min-width: 44px;
+  }
+
+  /* Reduce shadow intensity on mobile */
+  .shadow-sketch-lg {
+    box-shadow: var(--shadow-sketch);
+  }
+}
+
+/* ========================================
+   ANIMATIONS
+   ======================================== */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulse-soft {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.4s ease-out forwards;
+}
+
+.animate-slide-up {
+  animation: slideUp 0.5s ease-out forwards;
+}
+
+/* ========================================
+   FOCUS STATES (ACCESSIBILITY)
+   ======================================== */
+:focus-visible {
+  outline: 3px solid var(--accent-yellow);
+  outline-offset: 2px;
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 3px solid var(--accent-yellow);
+  outline-offset: 2px;
 }
