@@ -81,7 +81,7 @@ function SkillLevelBar({ level }: { level: number }) {
       {[1, 2, 3, 4, 5].map((i) => (
         <div
           key={i}
-          className={`w-5 h-2 rounded-full ${i <= level ? 'bg-accent-yellow' : 'bg-gray-600'}`}
+          className={`w-5 h-2 rounded-full ${i <= level ? 'bg-accent-yellow' : 'bg-gray-200'}`}
         />
       ))}
     </div>
@@ -168,46 +168,48 @@ export default function ResultsPage() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.1 }}
-            className="lg:col-span-5 lg:row-span-2 bg-white border-2 border-black shadow-sketch hand-drawn-border overflow-hidden"
+            className="lg:col-span-5 lg:row-span-2 bg-white border-2 border-black shadow-sketch hand-drawn-border p-6"
           >
             {/* Badge */}
-            <div className="p-6 pb-0">
-              <span className="inline-flex items-center gap-2 px-3 py-1 bg-accent-yellow border border-black rounded-full text-xs font-bold">
-                <span className="w-2 h-2 bg-black rounded-full"></span>
-                CORE ARCHETYPE
-              </span>
-            </div>
+            <span className="inline-flex items-center gap-2 px-3 py-1 bg-accent-yellow border border-black rounded-full text-xs font-bold w-fit mb-4">
+              <span className="w-2 h-2 bg-black rounded-full"></span>
+              CORE ARCHETYPE
+            </span>
             
             {/* Archetype Name */}
-            <div className="p-6 pt-4">
-              <h2 className="text-4xl md:text-5xl leading-tight mb-4">
-                {analysisResult.archetype.name.split(' ').map((word, i) => (
-                  <span key={i} className={word.startsWith('HYPER') || word === 'FOCUS' || word === 'HUNTER' ? 'text-accent-yellow' : ''}>
-                    {word}{' '}
-                  </span>
-                ))}
-              </h2>
-              
-              {/* Description box */}
-              <div className="bg-gray-50 border border-gray-200 p-4 rounded-lg mb-4">
-                <p className="text-sm text-text-secondary leading-relaxed">
-                  {analysisResult.archetype.tagline}
-                </p>
-              </div>
+            <h2 className="text-4xl md:text-5xl leading-tight mb-6 font-bold">
+              {analysisResult.archetype.name}
+            </h2>
+            
+            {/* Description box */}
+            <div className="bg-gray-50 border border-gray-200 p-4 rounded-lg mb-6">
+              <p className="text-sm text-text-secondary leading-relaxed">
+                {analysisResult.archetype.tagline}
+              </p>
             </div>
 
-            {/* Dark section with abstract visual */}
-            <div className="bg-gradient-to-br from-gray-800 to-gray-900 h-32 relative">
-              <div className="absolute inset-0 opacity-30">
-                <svg viewBox="0 0 200 100" className="w-full h-full">
-                  <path d="M0,50 Q50,0 100,50 T200,50" fill="none" stroke="white" strokeWidth="0.5" opacity="0.5"/>
-                  <path d="M0,60 Q50,20 100,60 T200,60" fill="none" stroke="white" strokeWidth="0.3" opacity="0.3"/>
-                </svg>
+            {/* Core Pattern Content */}
+            <div className="space-y-4 mb-6">
+              <div>
+                <p className="text-sm text-text-secondary mb-1">You come alive when:</p>
+                <p className="font-bold text-lg">
+                  <span className="bg-accent-yellow px-2 py-0.5">
+                    {analysisResult.energyMap.fuel.slice(0, 2).join(' + ')}
+                  </span>
+                </p>
+              </div>
+              <div>
+                <p className="text-sm text-text-secondary mb-1">You prefer problems that are:</p>
+                <p className="font-medium">Complex but structured, with clear feedback</p>
+              </div>
+              <div>
+                <p className="text-sm text-text-secondary mb-1">Your natural style:</p>
+                <p className="font-medium">{analysisResult.archetype.traits.join(', ')}</p>
               </div>
             </div>
 
             {/* Trait badges */}
-            <div className="p-6 flex flex-wrap gap-2">
+            <div className="flex flex-wrap gap-2">
               {analysisResult.archetype.traits.map((trait, i) => (
                 <span key={i} className="inline-flex items-center gap-2 px-3 py-1.5 bg-white border-2 border-black rounded-full text-sm font-medium">
                   <span>{i === 0 ? '⚡' : i === 1 ? '👁️' : '🎯'}</span>
@@ -267,11 +269,11 @@ export default function ResultsPage() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.3 }}
-            className="lg:col-span-4 bg-black text-white p-6 shadow-sketch hand-drawn-border"
+            className="lg:col-span-4 bg-white border-2 border-black p-6 shadow-sketch hand-drawn-border"
           >
             <div className="flex items-center justify-between mb-4">
               <div className="flex items-center gap-2">
-                <span className="w-8 h-8 bg-white text-black rounded-lg flex items-center justify-center">💪</span>
+                <span className="w-8 h-8 bg-black text-white rounded-lg flex items-center justify-center">💪</span>
                 <h3 className="font-bold uppercase tracking-wider">Top Skills</h3>
               </div>
               <span className="px-2 py-1 bg-accent-yellow text-black text-xs font-bold rounded">RANKED</span>
@@ -284,7 +286,7 @@ export default function ResultsPage() {
                     <p className="font-medium">{skill.name}</p>
                     <SkillLevelBar level={skill.level} />
                   </div>
-                  <span className="text-xs text-gray-400">LVL {skill.level}</span>
+                  <span className="text-xs text-gray-500">LVL {skill.level}</span>
                 </div>
               ))}
             </div>
@@ -318,86 +320,10 @@ export default function ResultsPage() {
           </motion.div>
         </div>
 
-        {/* One-Week Experiments Section */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.5 }}
-          className="bg-white border-2 border-black p-6 md:p-8 shadow-sketch hand-drawn-border mb-8"
-        >
-          <div className="flex flex-col md:flex-row md:items-center md:justify-between mb-6">
-            <div className="flex items-center gap-3 mb-4 md:mb-0">
-              <span className="w-12 h-12 bg-accent-yellow border-2 border-black rounded-full flex items-center justify-center text-xl">
-                🧪
-              </span>
-              <div>
-                <h3 className="text-xl font-bold uppercase">One-Week Experiments</h3>
-                <span className="inline-block bg-accent-yellow px-2 py-0.5 text-xs font-medium">
-                  Actionable steps to optimize your workflow this week.
-                </span>
-              </div>
-            </div>
-            <button className="text-sm font-bold underline hover:no-underline">
-              VIEW ALL EXPERIMENTS
-            </button>
-          </div>
-
-          <div className="grid md:grid-cols-3 gap-4">
-            {analysisResult.experiments.map((exp, i) => (
-              <label key={i} className="bg-white border-2 border-black p-4 rounded-lg cursor-pointer hover:shadow-sketch-sm transition-all group">
-                <div className="flex items-start gap-3">
-                  <input type="checkbox" className="mt-1 w-5 h-5 accent-black" />
-                  <div>
-                    <p className="font-bold mb-1 group-hover:underline">{exp.title}</p>
-                    <p className="text-sm text-text-secondary">{exp.description}</p>
-                  </div>
-                </div>
-              </label>
-            ))}
-          </div>
-        </motion.div>
-
-        {/* Divider */}
-        <div className="flex items-center gap-4 my-12">
-          <div className="flex-1 h-px bg-gray-300"></div>
-          <span className="text-sm text-text-muted font-medium">DETAILED ANALYSIS</span>
-          <div className="flex-1 h-px bg-gray-300"></div>
-        </div>
-
         {/* Original Results Section - Kept Below */}
         <HandDrawnFrame showTape={false} className="p-4 md:p-8">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
-            {/* Box 1: Core Pattern */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.6 }}
-              className="lg:row-span-2 bg-white border-2 border-black p-6 shadow-sketch hand-drawn-border-sm"
-            >
-              <h3 className="text-sm font-bold uppercase tracking-wider text-text-muted mb-4">
-                🎯 Your Core Pattern
-              </h3>
-              <div className="space-y-4">
-                <div>
-                  <p className="text-sm text-text-secondary mb-1">You come alive when:</p>
-                  <p className="font-bold text-lg">
-                    <span className="bg-accent-yellow px-2 py-0.5">
-                      {analysisResult.energyMap.fuel.slice(0, 2).join(' + ')}
-                    </span>
-                  </p>
-                </div>
-                <div>
-                  <p className="text-sm text-text-secondary mb-1">You prefer problems that are:</p>
-                  <p className="font-medium">Complex but structured, with clear feedback</p>
-                </div>
-                <div>
-                  <p className="text-sm text-text-secondary mb-1">Your natural style:</p>
-                  <p className="font-medium">{analysisResult.archetype.traits.join(', ')}</p>
-                </div>
-              </div>
-            </motion.div>
-
-            {/* Box 2: Energy Map */}
+            {/* Box 1: Energy Map */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
@@ -528,12 +454,6 @@ export default function ResultsPage() {
           transition={{ delay: 1.2 }}
           className="flex flex-wrap justify-center gap-4 mt-8"
         >
-          <button className="bg-white text-black font-bold px-6 py-3 border-2 border-black shadow-sketch hover:shadow-sketch-sm hover:translate-x-[2px] hover:translate-y-[2px] transition-all hand-drawn-border-sm flex items-center gap-2">
-            ↓ Download Full Report
-          </button>
-          <button className="bg-white text-black font-bold px-6 py-3 border-2 border-black shadow-sketch hover:shadow-sketch-sm hover:translate-x-[2px] hover:translate-y-[2px] transition-all hand-drawn-border-sm flex items-center gap-2">
-            📤 Share Results
-          </button>
           <Link href="/wizard/step-1">
             <button className="bg-black text-white font-bold px-6 py-3 border-2 border-black shadow-sketch hover:shadow-sketch-sm hover:bg-accent-yellow hover:text-black transition-all hand-drawn-border-sm flex items-center gap-2">
               🔄 Run Again

@@ -25,12 +25,6 @@ export default function HomePage() {
         <div className="flex flex-col lg:flex-row items-center gap-12">
           {/* Left content */}
           <div className="flex-1 max-w-xl">
-            {/* Badge */}
-            <div className="inline-flex items-center gap-2 px-3 py-1.5 border border-black rounded-full text-xs font-bold mb-6 bg-white">
-              <span className="w-2 h-2 bg-accent-yellow rounded-full"></span>
-              ADHD-FRIENDLY DESIGN
-            </div>
-
             <h1 className="text-4xl md:text-5xl lg:text-6xl leading-[1.1] mb-6">
               UNLOCK YOUR
               <br />
@@ -74,37 +68,6 @@ export default function HomePage() {
               <span className="text-sm text-text-secondary">
                 Joined by <strong className="text-black">10,000+</strong> explorers
               </span>
-            </div>
-          </div>
-
-          {/* Right illustration */}
-          <div className="flex-1 flex justify-center">
-            <div className="relative w-72 h-72 md:w-96 md:h-96">
-              {/* Background blob */}
-              <div className="absolute inset-0 bg-gray-100 rounded-full transform translate-x-8 translate-y-8"></div>
-              
-              {/* Meditating figure - simplified SVG */}
-              <svg viewBox="0 0 200 200" className="relative z-10 w-full h-full">
-                {/* Body */}
-                <ellipse cx="100" cy="140" rx="50" ry="30" fill="none" stroke="black" strokeWidth="2" strokeDasharray="5,5"/>
-                <circle cx="100" cy="80" r="25" fill="none" stroke="black" strokeWidth="2"/>
-                {/* Crown */}
-                <polygon points="100,45 95,55 100,52 105,55" fill="#FFD700" stroke="black" strokeWidth="1.5"/>
-                {/* Arms */}
-                <path d="M60,100 Q50,120 60,140" fill="none" stroke="black" strokeWidth="2"/>
-                <path d="M140,100 Q150,120 140,140" fill="none" stroke="black" strokeWidth="2"/>
-                {/* Crossed legs */}
-                <path d="M70,150 Q100,170 130,150" fill="none" stroke="black" strokeWidth="2"/>
-                {/* Face */}
-                <line x1="92" y1="75" x2="92" y2="78" stroke="black" strokeWidth="2" strokeLinecap="round"/>
-                <line x1="108" y1="75" x2="108" y2="78" stroke="black" strokeWidth="2" strokeLinecap="round"/>
-                <path d="M95,88 Q100,92 105,88" fill="none" stroke="black" strokeWidth="1.5"/>
-              </svg>
-              
-              {/* Decorative elements */}
-              <div className="absolute top-4 right-4 w-3 h-3 bg-accent-yellow rounded-full"></div>
-              <div className="absolute top-12 right-12 text-2xl">✨</div>
-              <div className="absolute bottom-20 right-0 border border-dashed border-gray-400 rounded-lg w-16 h-12"></div>
             </div>
           </div>
         </div>
